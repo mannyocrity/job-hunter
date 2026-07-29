@@ -15,9 +15,8 @@ from sqlalchemy.orm import Session
 # Importing models here ensures every table is registered on Base.metadata,
 # which Alembic needs to see the full schema.
 from app import models  # noqa: F401
-from app.db import get_db
-
 from app.api.jobs import router as jobs_router
+from app.db import get_db
 
 app = FastAPI(title="Job Hunter API", version="0.1.0")
 
@@ -29,6 +28,7 @@ app.add_middleware(
 )
 
 app.include_router(jobs_router)
+
 
 @app.get("/health")
 def health(db: Session = Depends(get_db)) -> dict:

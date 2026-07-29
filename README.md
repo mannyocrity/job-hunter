@@ -119,6 +119,28 @@ cd backend
 # open http://localhost:8000/docs
 ```
 
+## Linting, formatting, and secrets scanning
+
+Backend uses [ruff](https://docs.astral.sh/ruff/) (PEP 8 lint + format, installed
+into `backend/.venv` as a dev dependency). Frontend uses ESLint (already set up
+in Phase 3) + [Prettier](https://prettier.io/). [detect-secrets](https://github.com/Yelp/detect-secrets)
+scans against a checked-in baseline (`.secrets.baseline`) so known dev-only
+values (e.g. the local Postgres default password in `config.py`) don't get
+flagged every run, while anything new still will.
+
+All of this runs automatically as a git pre-commit hook (installed via
+`make precommit-install`, one-time per clone) — a commit is blocked if
+linting or formatting is wrong. Run any of it by hand too:
+
+```bash
+make lint            # backend (ruff check) + frontend (eslint), no changes made
+make format           # auto-fix + reformat both backend and frontend
+make format-check     # check formatting only, no changes — what the hook runs
+make secrets-scan     # detect-secrets against the current baseline
+make precommit-run    # run every hook against the whole repo, not just staged files
+make help              # list all targets
+```
+
 ## Useful cluster commands
 
 ```bash

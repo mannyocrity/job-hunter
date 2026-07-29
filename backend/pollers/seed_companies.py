@@ -32,7 +32,11 @@ def main() -> None:
         stmt = stmt.on_conflict_do_nothing(constraint="uq_company_ats")
         result = db.execute(stmt)
         db.commit()
-        logger.info("seeded %d new companies (%d already present)", result.rowcount, len(COMPANIES) - result.rowcount)
+        logger.info(
+            "seeded %d new companies (%d already present)",
+            result.rowcount,
+            len(COMPANIES) - result.rowcount,
+        )
     finally:
         db.close()
 

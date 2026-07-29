@@ -1,7 +1,7 @@
 """Greenhouse public job-board API: fetch + normalize postings for one company.
 
-  Docs: https://developers.greenhouse.io/job-board.html (public, no auth needed).
-  """
+Docs: https://developers.greenhouse.io/job-board.html (public, no auth needed).
+"""
 
 from datetime import datetime
 

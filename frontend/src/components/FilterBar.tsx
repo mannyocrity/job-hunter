@@ -19,7 +19,7 @@ export function FilterBar({ onChange }: FilterBarProps) {
       onChange({ keyword: keywordDraft || undefined, remote, company })
     }, 300)
     return () => clearTimeout(timeout)
-  }, [keywordDraft, remote, company])
+  }, [keywordDraft, remote, company, onChange])
 
   return (
     <div>

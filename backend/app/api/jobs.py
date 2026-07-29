@@ -6,17 +6,17 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.db import get_db
 from app.models import Job, JobStatus
-from app.schemas import JobOut, JobStatusOut, JobStatusIn
+from app.schemas import JobOut, JobStatusIn, JobStatusOut
 
 router = APIRouter()
 
 
 @router.get("/jobs", response_model=list[JobOut])
 def list_jobs(
-  keyword: str | None = Query(None, description="Case-insensitive match against title"),
-  remote: bool | None = Query(None),
-  company: str | None = Query(None, description="Exact company name match"),
-  db: Session = Depends(get_db),
+    keyword: str | None = Query(None, description="Case-insensitive match against title"),
+    remote: bool | None = Query(None),
+    company: str | None = Query(None, description="Exact company name match"),
+    db: Session = Depends(get_db),
 ) -> list[Job]:
     stmt = select(Job).options(selectinload(Job.status)).order_by(Job.posted_at.desc().nullslast())
     if keyword:
@@ -43,9 +43,7 @@ def set_job_status(job_id: int, body: JobStatusIn, db: Session = Depends(get_db)
     if db.get(Job, job_id) is None:
         raise HTTPException(status_code=404, detail="job not found")
 
-    status = db.execute(
-        select(JobStatus).where(JobStatus.job_id == job_id)
-    ).scalar_one_or_none()
+    status = db.execute(select(JobStatus).where(JobStatus.job_id == job_id)).scalar_one_or_none()
 
     if status is None:
         status = JobStatus(job_id=job_id, state=body.state, notes=body.notes)

@@ -93,11 +93,7 @@ export function JobDetail({ jobId, onBack }: JobDetailProps) {
         />
 
         {STATES.map((state) => (
-          <button
-            key={state}
-            disabled={mutation.isPending}
-            onClick={() => mutation.mutate(state)}
-          >
+          <button key={state} disabled={mutation.isPending} onClick={() => mutation.mutate(state)}>
             {state}
           </button>
         ))}

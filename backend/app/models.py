@@ -69,11 +69,10 @@ class Job(Base):
 
     # The dedupe key: the same posting from the same source is one row. Pollers
     # upsert against this, so re-running a poll never creates duplicates.
-    __table_args__ = (
-        UniqueConstraint("source", "source_job_id", name="uq_job_source_id"),
-    )
+    __table_args__ = (UniqueConstraint("source", "source_job_id", name="uq_job_source_id"),)
 
     status: Mapped["JobStatus | None"] = relationship(back_populates="job", uselist=False)
+
 
 class SavedSearch(Base):
     """Marc's filter criteria, stored in the DB rather than hardcoded (Phase 4)."""
