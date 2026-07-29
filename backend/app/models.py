@@ -73,6 +73,7 @@ class Job(Base):
         UniqueConstraint("source", "source_job_id", name="uq_job_source_id"),
     )
 
+    status: Mapped["JobStatus | None"] = relationship(back_populates="job", uselist=False)
 
 class SavedSearch(Base):
     """Marc's filter criteria, stored in the DB rather than hardcoded (Phase 4)."""
@@ -102,4 +103,4 @@ class JobStatus(Base):
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
 
-    job: Mapped["Job"] = relationship()
+    job: Mapped["Job"] = relationship(back_populates="status")

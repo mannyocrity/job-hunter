@@ -80,6 +80,11 @@ python -m venv .venv
 ```
 
 ```bash
+# 4b. Seed the companies to poll (safe to rerun — upserts, no duplicates):
+./.venv/Scripts/python.exe pollers/seed_companies.py
+```
+
+```bash
 # 5. Build the backend image and load it into the cluster, then deploy it.
 # kind's nodes are Docker containers with their own image store, so a locally
 # built image is invisible to them until explicitly loaded — no registry needed.

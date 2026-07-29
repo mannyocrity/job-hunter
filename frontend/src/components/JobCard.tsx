@@ -12,6 +12,7 @@ export function JobCard({ job, onSelect }: JobCardProps) {
         <strong>{job.title}</strong> — {job.company}
         {job.location ? ` (${job.location})` : ''}
         {job.remote ? ' 🌐 remote' : ''}
+        {job.status ? ` [${job.status.state}]` : ''}
       </button>
     </li>
   )

@@ -1,4 +1,4 @@
-import type { Job } from './types'
+import type { Job, JobState, JobStatus } from './types'
 
 const API_BASE = import.meta.env.VITE_API_BASE
 
@@ -25,6 +25,21 @@ export async function getJob(id: number): Promise<Job> {
   const res = await fetch(`${API_BASE}/jobs/${id}`)
   if (!res.ok) {
     throw new Error(`GET /jobs/${id} failed: ${res.status}`)
+  }
+  return res.json()
+}
+
+export async function setJobStatus(
+  jobId: number,
+  body: { state: JobState; notes?: string | null },
+): Promise<JobStatus> {
+  const res = await fetch(`${API_BASE}/jobs/${jobId}/status`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) {
+    throw new Error(`PUT /jobs/${jobId}/status failed: ${res.status}`)
   }
   return res.json()
 }
